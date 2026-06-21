@@ -74,7 +74,7 @@ class CalculatorConfig:
 
         # Maximum history size
         self.max_history_size = max_history_size or int(
-            os.getenv('CALCULATOR_MAX_HISTORY_SIZE', '1000')
+            os.getenv('CALCULATOR_MAX_HISTORY_SIZE', '1000') # Defaults but gets overriden in the .env file
         )
 
         # Auto-save preference

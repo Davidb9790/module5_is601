@@ -130,3 +130,32 @@ def test_from_dict_result_mismatch(caplog):
 
     # Assert
     assert "Loaded calculation result 10 differs from computed result 5" in caplog.text
+
+# -------------------------------
+# Missing Coverage Tests (FIXED)
+# -------------------------------
+def test_str_representation():
+    calc = Calculation(operation="Addition", operand1=Decimal("2"), operand2=Decimal("3"))
+    s = str(calc)
+    assert "Addition(2, 3) = 5" in s
+
+
+def test_repr_representation_hits_return_line():
+    calc = Calculation(operation="Addition", operand1=Decimal("2"), operand2=Decimal("3"))
+    r = repr(calc)
+    assert "Calculation(operation='Addition'" in r
+
+
+def test_from_dict_return_line_is_executed():
+    data = {
+        "operation": "Addition",
+        "operand1": "2",
+        "operand2": "3",
+        "result": "5",
+        "timestamp": datetime.now().isoformat()
+    }
+
+    calc = Calculation.from_dict(data)
+
+    assert calc.operation == "Addition"
+    assert calc.operand1 == Decimal("2")
